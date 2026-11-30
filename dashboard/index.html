@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOYAGER-X Mission Control</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">V</div>
+        <div>
+          <h1>VOYAGER-X</h1>
+          <p>MISSION CONTROL</p>
+        </div>
+      </div>
+      <div class="connection">
+        <span id="connectionDot" class="dot offline"></span>
+        <span id="connectionText">CONNECTING</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">SPACECRAFT TELEMETRY SYSTEM</p>
+          <h2>Mission Overview</h2>
+          <p class="subtext">Live monitoring of spacecraft subsystems.</p>
+        </div>
+        <div class="status-box">
+          <span class="eyebrow">SPACECRAFT STATUS</span>
+          <h3 id="missionStatus">--</h3>
+        </div>
+      </section>
+
+      <section class="metrics">
+        <article class="metric-card">
+          <p>Battery Power</p>
+          <h2><span id="powerValue">--</span><small>%</small></h2>
+          <div class="bar"><div id="powerBar" class="bar-fill"></div></div>
+          <span id="powerStatus" class="tag">WAITING</span>
+        </article>
+
+        <article class="metric-card">
+          <p>Temperature</p>
+          <h2><span id="temperatureValue">--</span><small>°C</small></h2>
+          <div class="bar"><div id="temperatureBar" class="bar-fill temp-fill"></div></div>
+          <span class="tag">THERMAL TELEMETRY</span>
+        </article>
+
+        <article class="metric-card">
+          <p>Distance from Earth</p>
+          <h2><span id="distanceValue">--</span><small> AU</small></h2>
+          <span class="tag">NAVIGATION DATA</span>
+        </article>
+
+        <article class="metric-card">
+          <p>System Uptime</p>
+          <h2 id="uptimeValue">--</h2>
+          <span class="tag">ENGINE RUNTIME</span>
+        </article>
+      </section>
+
+      <section class="panel-grid">
+        <article class="panel">
+          <div class="panel-header">
+            <h3>Subsystem Monitor</h3>
+            <span class="live-label">LIVE</span>
+          </div>
+
+          <div class="subsystem-row">
+            <div><span class="sub-icon">⚡</span>Power System</div>
+            <span id="powerSubStatus" class="state">--</span>
+          </div>
+
+          <div class="subsystem-row">
+            <div><span class="sub-icon">🌡</span>Thermal System</div>
+            <span id="thermalSubStatus" class="state">--</span>
+          </div>
+
+          <div class="subsystem-row">
+            <div><span class="sub-icon">🛡</span>Fault Detection</div>
+            <span id="faultSubStatus" class="state">--</span>
+          </div>
+
+          <div class="subsystem-row">
+            <div><span class="sub-icon">🛰</span>Spacecraft Core</div>
+            <span id="coreSubStatus" class="state">--</span>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h3>Diagnostics</h3>
+            <span id="diagnosticCount" class="live-label">0 MESSAGES</span>
+          </div>
+          <div id="diagnostics" class="diagnostics">
+            <p class="diagnostic">Waiting for telemetry...</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h3>Telemetry Link</h3>
+          <span class="live-label">API</span>
+        </div>
+        <div class="telemetry-footer">
+          <div>
+            <p>Last received</p>
+            <strong id="lastUpdated">Waiting for data...</strong>
+          </div>
+          <div>
+            <p>Refresh interval</p>
+            <strong>2 seconds</strong>
+          </div>
+          <div>
+            <p>Endpoint</p>
+            <strong>/api/telemetry</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      VOYAGER-X · DEVELOPMENT SIMULATION · MISSION CONTROL v0.2
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
