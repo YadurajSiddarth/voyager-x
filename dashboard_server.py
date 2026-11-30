@@ -7,7 +7,7 @@ from voyager_x.spacecraft import Spacecraft
 from voyager_x.power import PowerSubsystem
 from voyager_x.fault_detection import FaultDetection
 
-app = Flask(__name__, static_folder="dashboard")
+app = Flask(__name__, static_folder="dashboard", static_url_path="")
 
 # Spacecraft components
 spacecraft = Spacecraft("VOYAGER-X")
