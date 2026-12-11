@@ -1,10 +1,7 @@
-
 from typing import Callable
 
 from voyager_x.commands.command import Command, CommandStatus
 from voyager_x.commands.validator import CommandValidator
-
-
 class CommandExecutor:
 
     def __init__(self):
