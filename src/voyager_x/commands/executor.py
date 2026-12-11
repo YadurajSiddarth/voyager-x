@@ -2,33 +2,51 @@
 from typing import Callable
 
 from voyager_x.commands.command import Command, CommandStatus
+from voyager_x.commands.validator import CommandValidator
 
 
 class CommandExecutor:
 
     def __init__(self):
         self.handlers: dict[str, Callable] = {}
+        self.validator = CommandValidator()
 
-    def register_command(self, name: str, handler: Callable):
-        """Register a function to handle a spacecraft command."""
+    def register_command(
+        self,
+        name: str,
+        handler: Callable,
+        required_parameters: dict = None,
+        optional_parameters: dict = None
+    ):
+        """Register a spacecraft command and its validation schema."""
 
-        self.handlers[name.upper()] = handler
+        command_name = name.upper()
+
+        self.handlers[command_name] = handler
+
+        self.validator.register_schema(
+            command_name,
+            required_parameters,
+            optional_parameters
+        )
 
     def execute(self, command: Command) -> Command:
 
-        # Prevent executing the same command twice
+        # Prevent duplicate execution
         if command.status != CommandStatus.PENDING:
             return command
 
-        # Check whether the command exists
-        handler = self.handlers.get(command.name)
+        # Validate the command
+        is_valid, message = self.validator.validate(command)
 
-        if handler is None:
+        if not is_valid:
             command.status = CommandStatus.REJECTED
-            command.result = f"Unknown command: {command.name}"
+            command.result = message
             return command
 
-        # Begin execution
+        # Execute the registered handler
+        handler = self.handlers[command.name]
+
         command.status = CommandStatus.EXECUTING
 
         try:
